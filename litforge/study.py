@@ -297,7 +297,7 @@ def context_probe(model, documents, lengths, anchors=256):
 
 
 def run_study(plan_path, data, output, phase="all", architecture=None, seed=None):
-    plan = json.loads(Path(plan_path).read_text())
+    plan = json.loads(Path(plan_path).read_text(encoding="utf-8"))
     if architecture is not None and architecture not in plan["models"]:
         raise ValueError("Requested architecture is not in the protocol")
     if seed is not None and seed not in plan["seeds"]:
@@ -311,7 +311,7 @@ def run_study(plan_path, data, output, phase="all", architecture=None, seed=None
         raise ValueError("Seeds must be distinct and include the predeclared demo seed")
     output = Path(output)
     frozen = output / "protocol.json"
-    if frozen.exists() and json.loads(frozen.read_text()) != plan:
+    if frozen.exists() and json.loads(frozen.read_text(encoding="utf-8")) != plan:
         raise ValueError("The study protocol changed; use a new study directory")
     write_json(frozen, plan)
     contexts = {config["context"] for config in plan["models"].values()}
@@ -338,7 +338,10 @@ def finalize_study(plan, data, output):
     for name in plan["models"]:
         for seed in plan["seeds"]:
             path = output / f"{name}-{seed}" / "summary.json"
-            if not path.exists() or not json.loads(path.read_text())["complete"]:
+            if (
+                not path.exists()
+                or not json.loads(path.read_text(encoding="utf-8"))["complete"]
+            ):
                 raise ValueError(
                     "Finish every preregistered run before opening the test set"
                 )

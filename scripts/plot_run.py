@@ -19,9 +19,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 rows = [
-    json.loads(line) for line in (args.run / "metrics.jsonl").read_text().splitlines()
+    json.loads(line)
+    for line in (args.run / "metrics.jsonl").read_text(encoding="utf-8").splitlines()
 ]
-config = json.loads((args.run / "run.json").read_text())
+config = json.loads((args.run / "run.json").read_text(encoding="utf-8"))
 steps = [r["step"] for r in rows]
 validation = [r["validation"]["loss_nats_per_character"] for r in rows]
 training = [r for r in rows if "training_loss" in r]

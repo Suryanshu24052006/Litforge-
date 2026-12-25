@@ -11,7 +11,7 @@ from .training import write_json
 
 def verify_models(root):
     root = Path(root).resolve()
-    registry = json.loads((root / "models/registry.json").read_text())
+    registry = json.loads((root / "models/registry.json").read_text(encoding="utf-8"))
     for name, record in registry["models"].items():
         path = (root / record["path"]).resolve()
         if not path.is_relative_to(root) or not path.is_file():
@@ -23,7 +23,7 @@ def verify_models(root):
 
 def export_study(study_directory, repository):
     study_directory, repository = Path(study_directory), Path(repository)
-    result = json.loads((study_directory / "study.json").read_text())
+    result = json.loads((study_directory / "study.json").read_text(encoding="utf-8"))
     plan = result["protocol"]
     if digest_json(plan) != result["protocol_sha256"]:
         raise ValueError("Study protocol identity does not match its results")
@@ -226,4 +226,4 @@ def render_study_report(result, destination):
     ]
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text("\n".join(lines))
+    destination.write_text("\n".join(lines), encoding="utf-8")

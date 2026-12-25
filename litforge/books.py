@@ -140,7 +140,7 @@ def prepare_books(directory):
 
 def load_books(directory, include_test=False):
     directory = Path(directory)
-    manifest = json.loads((directory / "manifest.json").read_text())
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
     identity = manifest["dataset_sha256"]
     if (
         digest_json({k: v for k, v in manifest.items() if k != "dataset_sha256"})

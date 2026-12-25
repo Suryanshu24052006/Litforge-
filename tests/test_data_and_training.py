@@ -31,7 +31,7 @@ def test_contiguous_splits_do_not_shuffle_or_share_positions():
 
 
 def test_vocabulary_is_fitted_on_training_only(tmp_path):
-    (tmp_path / "input.txt").write_text("a" * 900 + "b" * 100)
+    (tmp_path / "input.txt").write_text("a" * 900 + "b" * 100, encoding="utf-8")
     with pytest.raises(ValueError, match="outside"):
         load_data(tmp_path)
 
@@ -55,10 +55,10 @@ def test_vectorized_batches_preserve_original_sampling():
 
 
 def test_prepare_rejects_tampered_existing_data(tmp_path):
-    (tmp_path / "input.txt").write_text("altered corpus")
+    (tmp_path / "input.txt").write_text("altered corpus", encoding="utf-8")
     with pytest.raises(ValueError, match="checksum mismatch"):
         prepare(tmp_path)
-    assert (tmp_path / "input.txt").read_text() == "altered corpus"
+    assert (tmp_path / "input.txt").read_text(encoding="utf-8") == "altered corpus"
 
 
 def test_evaluation_counts_every_target_once_including_partial_tail():
@@ -80,7 +80,7 @@ def test_evaluation_counts_every_target_once_including_partial_tail():
 
 def test_checkpoint_round_trip_and_corpus_identity(tmp_path):
     text = "abcd" * 100
-    (tmp_path / "input.txt").write_text(text)
+    (tmp_path / "input.txt").write_text(text, encoding="utf-8")
     tokenizer = CharTokenizer.fit(text)
     model = LanguageModel(
         ModelConfig(4, context=8, width=12, heads=3, layers=1, dropout=0)
@@ -98,6 +98,6 @@ def test_checkpoint_round_trip_and_corpus_identity(tmp_path):
         result["bigram_baseline"]["perplexity_per_character"]
         < result["unigram_baseline"]["perplexity_per_character"]
     )
-    (tmp_path / "input.txt").write_text("dcba" * 100)
+    (tmp_path / "input.txt").write_text("dcba" * 100, encoding="utf-8")
     with pytest.raises(ValueError, match="differs"):
         score_checkpoint(path, tmp_path, "test")

@@ -183,7 +183,7 @@ def train(args):
         ),
         flush=True,
     )
-    with (output / "metrics.jsonl").open("w") as log:
+    with (output / "metrics.jsonl").open("w", encoding="utf-8") as log:
         log.write(json.dumps({"step": 0, "validation": initial}) + "\n")
         for step in range(1, args.steps + 1):
             model.train()

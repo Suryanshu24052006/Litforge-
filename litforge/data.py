@@ -38,7 +38,9 @@ def prepare(directory: Path) -> dict:
         "description": "Tiny Shakespeare; public-domain source text, redistributed by char-rnn",
         "split": "contiguous 90% train, 5% validation, 5% test; vocabulary fitted on train only",
     }
-    (directory / "source.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    (directory / "source.json").write_text(
+        json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
+    )
     return metadata
 
 

@@ -17,9 +17,9 @@ def render_report(paths, output):
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for path in map(Path, paths):
-        run = json.loads((path / "run.json").read_text())
-        summary = json.loads((path / "summary.json").read_text())
-        result = json.loads((path / "evaluation-test.json").read_text())
+        run = json.loads((path / "run.json").read_text(encoding="utf-8"))
+        summary = json.loads((path / "summary.json").read_text(encoding="utf-8"))
+        result = json.loads((path / "evaluation-test.json").read_text(encoding="utf-8"))
         if result["split"] != "test" or result["corpus_sha256"] != run["corpus_sha256"]:
             raise ValueError(
                 "Evaluation split or corpus does not match the training run"
@@ -43,7 +43,7 @@ def render_report(paths, output):
     ]
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text("\n".join(lines))
+    output.write_text("\n".join(lines), encoding="utf-8")
 
 
 def main():

@@ -14,7 +14,7 @@ from litforge.web import create_app
 
 def test_full_study_export_serves_byte_models_and_detects_tampering(tmp_path):
     data = fixture_corpus(tmp_path / "data")
-    manifest = json.loads((data / "manifest.json").read_text())
+    manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
     manifest.pop("dataset_sha256")
     manifest["overlap_audit"] = []
     for book in manifest["books"]:
@@ -126,6 +126,6 @@ def test_legacy_report_uses_requested_run_metadata(tmp_path):
         },
     )
     render_report([folder], tmp_path / "report.md")
-    text = (tmp_path / "report.md").read_text()
+    text = (tmp_path / "report.md").read_text(encoding="utf-8")
     assert "| custom | 99 |" in text and "| 123 |" in text
     assert "55,769" not in text and "Both" not in text

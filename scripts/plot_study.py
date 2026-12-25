@@ -18,7 +18,7 @@ def main():
     )
     parser.add_argument("--output", type=Path, default=Path("docs"))
     args = parser.parse_args()
-    result = json.loads(args.study.read_text())
+    result = json.loads(args.study.read_text(encoding="utf-8"))
     args.output.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update(
         {
@@ -35,7 +35,7 @@ def main():
             json.loads(
                 (
                     args.study.parent / "runs" / f"{name}-{seed}" / "history.json"
-                ).read_text()
+                ).read_text(encoding="utf-8")
             )
             for seed in result["protocol"]["seeds"]
         ]

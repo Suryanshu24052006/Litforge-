@@ -29,7 +29,7 @@ def word_coverage(text, vocabulary):
 
 def export_demo(directory, root):
     directory, root = Path(directory), Path(root)
-    plan = json.loads((directory / "protocol.json").read_text())
+    plan = json.loads((directory / "protocol.json").read_text(encoding="utf-8"))
     if set(plan["models"]) != {"transformer"} or len(plan["seeds"]) != 1:
         raise ValueError("The extended demo requires one Transformer run")
     seed = plan["demo_seed"]
@@ -38,7 +38,7 @@ def export_demo(directory, root):
     run = directory / f"transformer-{seed}"
     if not (run / "summary.json").is_file():
         raise ValueError("Finish the extended training run before exporting")
-    summary = json.loads((run / "summary.json").read_text())
+    summary = json.loads((run / "summary.json").read_text(encoding="utf-8"))
     if not summary["complete"] or summary["step"] != plan["steps"]:
         raise ValueError("Finish the extended training run before exporting")
     model, tokenizer, checkpoint = load_checkpoint(run / "best.pt")
@@ -204,4 +204,4 @@ def render_demo_report(comparison, path):
     ]
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines))
+    path.write_text("\n".join(lines), encoding="utf-8")

@@ -110,5 +110,10 @@ def test_demo_export_replaces_existing_demo_and_never_reads_test_book(tmp_path):
     assert "test_bpb" not in registry["models"]["extended"]
     assert old_digest == hashlib.sha256(old_path.read_bytes()).hexdigest()
     assert (root / "docs/DEMO.md").is_file()
-    assert json.loads((root / "artifacts/demo/comparison.json").read_text()) == result
+    assert (
+        json.loads(
+            (root / "artifacts/demo/comparison.json").read_text(encoding="utf-8")
+        )
+        == result
+    )
     assert export_demo(output, root) == result

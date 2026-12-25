@@ -99,7 +99,7 @@ def test_training_loader_does_not_read_test_book(tmp_path):
 
 def test_corpus_rejects_changed_content(tmp_path):
     data = fixture_corpus(tmp_path / "data")
-    (data / "train.txt").write_text("tampered")
+    (data / "train.txt").write_text("tampered", encoding="utf-8")
     with pytest.raises(ValueError, match="checksum"):
         load_books(data)
 
@@ -148,7 +148,7 @@ def test_final_checkpoint_recovers_missing_or_stale_summary(tmp_path):
     assert repaired["trained_bytes"] == plan["steps"] * plan["batch_size"] * 8
     write_json(output / "summary.json", {"complete": False, "step": 2})
     repaired = train_run(plan, "transformer", 7, data, output)
-    assert json.loads((output / "summary.json").read_text()) == repaired
+    assert json.loads((output / "summary.json").read_text(encoding="utf-8")) == repaired
     assert repaired["complete"] and repaired["step"] == plan["steps"]
 
 
@@ -206,4 +206,4 @@ def test_ngram_probabilities_and_fixed_context_probe_targets():
 def test_nested_json_report_directory_is_created(tmp_path):
     path = tmp_path / "new/reports/result.json"
     write_json(path, {"result": 1})
-    assert json.loads(path.read_text()) == {"result": 1}
+    assert json.loads(path.read_text(encoding="utf-8")) == {"result": 1}

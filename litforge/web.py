@@ -68,7 +68,7 @@ def create_app(
 
     @app.get("/", response_class=HTMLResponse)
     def index():
-        return (Path(__file__).parent / "static/index.html").read_text()
+        return (Path(__file__).parent / "static/index.html").read_text(encoding="utf-8")
 
     @app.get("/health")
     def health():
@@ -113,14 +113,14 @@ def create_app(
                 503,
                 "Study results are not available; finish and export the experiment first",
             )
-        result = json.loads(study_path.read_text())
+        result = json.loads(study_path.read_text(encoding="utf-8"))
         histories = {}
         for architecture in result["protocol"]["models"]:
             for seed in result["protocol"]["seeds"]:
                 name = f"{architecture}-{seed}"
                 path = study_path.parent / "runs" / name / "history.json"
                 if path.is_file():
-                    histories[name] = json.loads(path.read_text())
+                    histories[name] = json.loads(path.read_text(encoding="utf-8"))
         result["histories"] = histories
         return result
 
